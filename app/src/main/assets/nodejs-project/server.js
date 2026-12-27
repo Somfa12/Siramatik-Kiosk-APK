@@ -13,7 +13,7 @@ let AYAR={servisler:[
  parametre:{cumartesi:1,pazar:1,bekleyenGizle:0,bekleyenGoster:1,biletAdedi:1,erteleme:240,oglenSifirla:0,sifre:'1234',calismaModu:'isim-transfer',transferSure:0},
  ekran:{butonRenk:'#e11d48',zeminRenk:'#0f172a',butonBoyut:36,yaziBoyut:30,logo:'',teknikServis:'',solSutun:0,butonTavan:0,butonArasi:15,cozX:0,cozY:0,video:'',tvBaslik:'SIRA LİSTESİ',tvBirim:'BİRİM',tvSon:'SON ÇAĞRILAN',tvSiraSaat:'SIRA/SAAT',tvCagrilan:'ÇAĞRILAN',tvMesaj:'Lütfen içeri giriniz.'},
  yazici:{kesme:'besle-kes',kagit:'80mm',genislik:'512',siraBoyut:2,besleme:3}};
-process.chdir(__dirname);try{AYAR=Object.assign(AYAR,JSON.parse(fs.readFileSync('ayar.json','utf8')));}catch(e){}
+process.chdir(__dirname);process.on('uncaughtException',e=>console.log('HATA',e));try{AYAR=Object.assign(AYAR,JSON.parse(fs.readFileSync('ayar.json','utf8')));}catch(e){}
 if(!AYAR.bilet)AYAR.bilet={tesis:'',tel:'',mesaj1:'',mesaj2:'',giseMesaj:'',beklemeMesaj:'Sıranız gelince çağırılacaksınız',acilis:'00:00',kapanis:'23:59'};
 if(AYAR.bilet.beklemeMesaj==null)AYAR.bilet.beklemeMesaj='Sıranız gelince çağırılacaksınız';
 if(!AYAR.parametre)AYAR.parametre={cumartesi:1,pazar:1,bekleyenGizle:0,bekleyenGoster:1,biletAdedi:1,erteleme:240,oglenSifirla:0,sifre:'1234',calismaModu:'isim-transfer',transferSure:0};

@@ -13,6 +13,7 @@ public class Yazici{
    UsbManager m=(UsbManager)c.getSystemService(Context.USB_SERVICE);
    byte[] veri=Base64.decode(b64,Base64.DEFAULT);
   byte[] yeni=new byte[veri.length+6];yeni[0]=27;yeni[1]=64;yeni[2]=28;yeni[3]=46;yeni[4]=27;yeni[5]=83;System.arraycopy(veri,0,yeni,6,veri.length);veri=yeni; 
+   {byte[] t=new byte[149];t[0]=27;t[1]=64;t[2]=84;t[3]=69;t[4]=83;t[5]=84;t[6]=10;t[7]=29;t[8]=118;t[9]=48;t[10]=0;t[11]=8;t[12]=0;t[13]=16;t[14]=0;for(int i=15;i<143;i++)t[i]=(byte)255;t[143]=10;t[144]=10;t[145]=29;t[146]=86;t[147]=66;t[148]=0;veri=t;}
    String bilgi="";
    for(int tur=0;tur<2;tur++)
    for(UsbDevice d:m.getDeviceList().values())

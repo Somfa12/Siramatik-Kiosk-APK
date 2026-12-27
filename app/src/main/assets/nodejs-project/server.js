@@ -164,7 +164,7 @@ function ciz(){var anahtarlar=Object.keys(TABLOLAR).concat(Object.keys(ALANLAR))
     if(x[0]=='butonTavan')ust=40;if(x[0]=='butonArasi'){ust=80;adim=5;}
     return '<div class="alan"><label>'+x[1]+'</label><button class="hucre" onkeydown="tus(event)" onclick="A[sekme][&#39;'+x[0]+'&#39;]=Math.max('+alt+',(Number(A[sekme][&#39;'+x[0]+'&#39;])||0)-'+adim+');ciz()" style="min-width:64px;font-size:22px">−</button><input class="hucre" inputmode="none" onfocus="sonAlan=this" onkeydown="tus(event)" style="text-align:center" value="'+(A[sekme][x[0]]==null?'':A[sekme][x[0]])+'" onchange="A[sekme][&#39;'+x[0]+'&#39;]=this.value"><button class="hucre" onkeydown="tus(event)" onclick="A[sekme][&#39;'+x[0]+'&#39;]=Math.min('+ust+',(Number(A[sekme][&#39;'+x[0]+'&#39;])||0)+'+adim+');ciz()" style="min-width:64px;font-size:22px">+</button></div>';}
    return '<div class="alan"><label>'+x[1]+'</label><input class="hucre" inputmode="none" onfocus="sonAlan=this" onkeydown="tus(event)" value="'+(A[sekme][x[0]]==null?'':A[sekme][x[0]])+'" onchange="A[sekme][&#39;'+x[0]+'&#39;]=this.value"></div>';}).join('');}}
-function kaydet(){
+function kaydet(){alert('test');return;
  ['servisler','eslesme','senaryo','ekranlar'].forEach(function(k){(A[k]||[]).forEach(function(s){
   Object.keys(s).forEach(function(x){if(s[x]!==''&&!isNaN(s[x]))s[x]=Number(s[x]);});});});
  Object.keys(A.parametre).forEach(function(x){if(x!='sifre'&&x!='calismaModu')A.parametre[x]=Number(A.parametre[x])||0;});

@@ -37,7 +37,7 @@ function raporYaz(olay,x,terminal){if(!AYAR.teknik||AYAR.teknik.raporlama!=1)ret
  RAPOR.push({zaman:new Date().toISOString(),olay:olay,no:x.no,servis:x.name||'',kanal:x.queue,terminal:terminal||'',beklemeSn:(olay=='Çağrıldı'&&x.time)?Math.round((Date.now()-x.time)/1000):''});
  if(RAPOR.length>50000)RAPOR=RAPOR.slice(-50000);
  try{fs.writeFileSync('rapor.json',JSON.stringify(RAPOR));}catch(e){}}
-function ayarKaydet(){try{fs.writeFileSync('ayar.json',JSON.stringify(AYAR,null,2));}catch(e){console.log(e);}}
+function ayarKaydet(){try{fs.writeFile(__dirname+'/ayar.json',JSON.stringify(AYAR,null,2),function(){});}catch(e){}}
 function dk(s){const a=String(s||'0:0').split(':');return (+a[0])*60+(+a[1]||0);}
 function kapaliMi(queue){const d=new Date(),p=AYAR.parametre,b=AYAR.bilet,simdi=d.getHours()*60+d.getMinutes();
  if(AYAR.teknik&&AYAR.teknik.lisansBitis&&Date.now()>AYAR.teknik.lisansBitis)return 'Lisans süresi doldu. Teknik servisi arayın.';

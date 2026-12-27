@@ -302,7 +302,7 @@ document.addEventListener('click',function(){
  try{speechSynthesis.getVoices();}catch(e){}
  try{if(!sesCtx)sesCtx=new (window.AudioContext||window.webkitAudioContext)();
   if(sesCtx.state=='suspended')sesCtx.resume();}catch(e){}},{once:true});
-async function bagla(){if(dev&&dev.opened)return true;
+async function bagla(){if(window.AndroidYazici){let buf=[],t;dev={opened:true,transferOut:async(e,d)=>{buf.push(...new Uint8Array(d));clearTimeout(t);t=setTimeout(()=>{const b=new Uint8Array(buf);buf=[];let s='';for(let i=0;i<b.length;i+=8192)s+=String.fromCharCode.apply(null,b.subarray(i,i+8192));const r=AndroidYazici.yaz(btoa(s));if(r!=='ok')alert('Yazici: '+r);},400);}};ep=1;return;}if(dev&&dev.opened)return true;
  const ds=await navigator.usb.getDevices();dev=ds[0]||await navigator.usb.requestDevice({filters:[]});
  await dev.open();if(dev.configuration===null)await dev.selectConfiguration(1);
  const i=dev.configuration.interfaces[0];await dev.claimInterface(i.interfaceNumber);

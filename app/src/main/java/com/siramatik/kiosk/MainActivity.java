@@ -1,18 +1,24 @@
 package com.siramatik.kiosk;
 
 import android.app.Activity;
+import android.app.AlertDialog;
 import android.content.res.AssetManager;
 import android.os.Bundle;
 import android.os.Handler;
 import android.os.Looper;
 import android.system.Os;
+import android.text.InputType;
 import android.view.View;
 import android.view.WindowManager;
+import android.webkit.JsPromptResult;
+import android.webkit.JsResult;
+import android.webkit.WebChromeClient;
 import android.webkit.WebResourceError;
 import android.webkit.WebResourceRequest;
 import android.webkit.WebSettings;
 import android.webkit.WebView;
 import android.webkit.WebViewClient;
+import android.widget.EditText;
 
 import java.io.File;
 import java.io.FileOutputStream;
@@ -72,6 +78,47 @@ public class MainActivity extends Activity {
             }
         });
 
+        webView.setWebChromeClient(new WebChromeClient() {
+            @Override
+            public boolean onJsPrompt(WebView view, String url, String message,
+                                      String defaultValue, JsPromptResult result) {
+                EditText input = new EditText(MainActivity.this);
+                input.setInputType(InputType.TYPE_CLASS_NUMBER);
+                new AlertDialog.Builder(MainActivity.this)
+                        .setTitle(message)
+                        .setView(input)
+                        .setPositiveButton("Tamam", (d, w) ->
+                                result.confirm(input.getText().toString()))
+                        .setNegativeButton("Vazgeç", (d, w) -> result.cancel())
+                        .setOnCancelListener(d -> result.cancel())
+                        .show();
+                return true;
+            }
+
+            @Override
+            public boolean onJsAlert(WebView view, String url, String message,
+                                     JsResult result) {
+                new AlertDialog.Builder(MainActivity.this)
+                        .setMessage(message)
+                        .setPositiveButton("Tamam", (d, w) -> result.confirm())
+                        .setOnCancelListener(d -> result.cancel())
+                        .show();
+                return true;
+            }
+
+            @Override
+            public boolean onJsConfirm(WebView view, String url, String message,
+                                       JsResult result) {
+                new AlertDialog.Builder(MainActivity.this)
+                        .setMessage(message)
+                        .setPositiveButton("Evet", (d, w) -> result.confirm())
+                        .setNegativeButton("Hayır", (d, w) -> result.cancel())
+                        .setOnCancelListener(d -> result.cancel())
+                        .show();
+                return true;
+            }
+        });
+
         webView.loadDataWithBaseURL(null,
                 "<html><body style='background:#111;color:#fff;font-family:sans-serif;" +
                 "display:flex;align-items:center;justify-content:center;height:100vh;margin:0'>" +
@@ -122,7 +169,6 @@ public class MainActivity extends Activity {
             if (sub != null && sub.length > 0) {
                 copyAssetFolder(assets, srcPath, dstPath);
             } else {
-                // server.js her açılışta güncellensin, veri dosyalarına dokunma
                 if (file.equals("server.js") || !new File(dstPath).exists()) {
                     copyAssetFile(assets, srcPath, dstPath);
                 }

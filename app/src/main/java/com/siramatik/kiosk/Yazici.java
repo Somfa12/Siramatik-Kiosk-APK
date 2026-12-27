@@ -27,7 +27,7 @@ public class Yazici {
                 birikim.write(parca, 0, parca.length);
             }
             handler.removeCallbacks(gonder);
-            handler.postDelayed(gonder, 1500);
+            handler.postDelayed(gonder, 4000);
             return "ok";
         } catch (Exception e) {
             return "hata: " + e.getMessage();

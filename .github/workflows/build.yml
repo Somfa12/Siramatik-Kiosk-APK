@@ -37,29 +37,4 @@ jobs:
           mkdir -p /tmp/nodepkg && unzip -q /tmp/node.zip -d /tmp/nodepkg
           find /tmp/nodepkg -name libnode.so
           find /tmp/nodepkg -name v8config.h
-          mkdir -p app/src/main/jniLibs/arm64-v8a app/src/main/jniLibs/armeabi-v7a
-          cp $(find /tmp/nodepkg -path '*arm64-v8a/libnode.so' | head -1) app/src/main/jniLibs/arm64-v8a/
-          cp $(find /tmp/nodepkg -path '*armeabi-v7a/libnode.so' | head -1) app/src/main/jniLibs/armeabi-v7a/
-          mkdir -p app/src/main/cpp/include
-          NODE_H=$(find /tmp/nodepkg -name node.h | head -1)
-          cp -r $(dirname $(dirname $NODE_H))/. app/src/main/cpp/include/
-          find /tmp/nodepkg -name '*.h' -exec cp -n {} app/src/main/cpp/include/ \;
-          ls app/src/main/cpp/include/node/node.h
-          ls app/src/main/cpp/include/v8config.h
-          NDK=$ANDROID_HOME/ndk/26.1.10909125
-          cp $NDK/toolchains/llvm/prebuilt/linux-x86_64/sysroot/usr/lib/aarch64-linux-android/libc++_shared.so app/src/main/jniLibs/arm64-v8a/
-          cp $NDK/toolchains/llvm/prebuilt/linux-x86_64/sysroot/usr/lib/arm-linux-androideabi/libc++_shared.so app/src/main/jniLibs/armeabi-v7a/
-
-      - name: server.js dosyasini al
-        run: |
-          curl -fL https://raw.githubusercontent.com/Somfa12/S-ramatik-kiosk/main/app/src/main/assets/server.js -o app/src/main/assets/nodejs-project/server.js
-          ls -lh app/src/main/assets/nodejs-project/
-
-      - name: APK derle
-        run: gradle assembleDebug --stacktrace
-
-      - name: APK yukle
-        uses: actions/upload-artifact@v4
-        with:
-          name: Siramatik-Kiosk-APK
-          path: app/build/outputs/apk/debug/*.apk
+          mkdir -p app/src/main/jniLibs/arm64-v8a app/src/main/jniLibs/

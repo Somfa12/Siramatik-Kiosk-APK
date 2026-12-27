@@ -28,13 +28,14 @@ jobs:
           $ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager "ndk;26.1.10909125" "cmake;3.22.1"
 
       - name: Node motorunu indir
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
-          URL=$(curl -s https://api.github.com/repos/nodejs-mobile/nodejs-mobile/releases/latest | grep browser_download_url | grep -i android | head -1 | cut -d '"' -f 4)
+          URL=$(curl -s -H "Authorization: Bearer $GH_TOKEN" https://api.github.com/repos/nodejs-mobile/nodejs-mobile/releases/latest | grep browser_download_url | grep -i android | head -1 | cut -d '"' -f 4)
           echo "Indiriliyor: $URL"
-          curl -L "$URL" -o /tmp/node.zip
+          curl -fL --retry 3 "$URL" -o /tmp/node.zip
           mkdir -p /tmp/nodepkg && unzip -q /tmp/node.zip -d /tmp/nodepkg
           find /tmp/nodepkg -name libnode.so
-          find /tmp/nodepkg -name node.h
           mkdir -p app/src/main/jniLibs/arm64-v8a app/src/main/jniLibs/armeabi-v7a
           cp $(find /tmp/nodepkg -path '*arm64-v8a/libnode.so' | head -1) app/src/main/jniLibs/arm64-v8a/
           cp $(find /tmp/nodepkg -path '*armeabi-v7a/libnode.so' | head -1) app/src/main/jniLibs/armeabi-v7a/
@@ -49,9 +50,8 @@ jobs:
 
       - name: server.js dosyasini al
         run: |
-          curl -L https://raw.githubusercontent.com/Somfa12/S-ramatik-kiosk/main/app/src/main/assets/server.js -o app/src/main/assets/nodejs-project/server.js
+          curl -fL https://raw.githubusercontent.com/Somfa12/S-ramatik-kiosk/main/app/src/main/assets/server.js -o app/src/main/assets/nodejs-project/server.js
           ls -lh app/src/main/assets/nodejs-project/
-          head -c 200 app/src/main/assets/nodejs-project/server.js
 
       - name: APK derle
         run: gradle assembleDebug --stacktrace

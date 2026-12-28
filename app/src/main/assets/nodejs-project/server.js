@@ -435,7 +435,7 @@ function kioskCiz(s){const kok=kioskKokAl();altBilgi(s);
  h+='</div>';kok.innerHTML=h;}
 async function kioskBas(kanal){const sv=kioskServisler.find(x=>x.id==kanal);if(!sv)return;
  if(kioskServisler.some(y=>(y.ust||0)==kanal)){ustKanal=kanal;kioskImza='';durum();return;}
- let n=Number(localStorage.getItem('sayac_'+kanal)||0);
+try{const s=await (await _f('/state?t='+Date.now(),{cache:'no-store'})).json();if(!(s.queue||[]).length&&!s.called&&!Object.keys(s.cagrilar||{}).length&&!Object.keys(s.history||{}).length)Object.keys(localStorage).filter(k=>k.indexOf('sayac_')==0).forEach(k=>localStorage.removeItem(k));}catch(e){} let n=Number(localStorage.getItem('sayac_'+kanal)||0);
  if(n<sv.baslangic||n>sv.bitis)n=sv.baslangic;
  localStorage.setItem('sayac_'+kanal,n+1);
  const no=String(n).padStart(String(sv.bitis).length,'0');const yz=C.yazici||{};

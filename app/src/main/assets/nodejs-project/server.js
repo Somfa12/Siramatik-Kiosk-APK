@@ -846,7 +846,7 @@ http.createServer((req,res)=>{
     if(S.called==kendi)S.called=null;
     send(res,{ok:true});return;}
    send(res,{ok:false});return;}
-  if(req.url==='/reset'){S={queue:[],called:null,cagrilar:{},services:{},history:{},sayac:{},senaryoSira:{},mola:{},molaTerminal:{}};send(res,{ok:true});return;}
+  if(req.url==='/reset'){S={queue:[],called:null,cagrilar:{},services:{},history:{},sayac:{},senaryoSira:{},mola:{},molaTerminal:{},terminalSayac:{},gecmis:[],sonCagri:{},gecikme:{},erteleme:{},sonIslem:{},sifirEpoch:Date.now(),sonSifirlama:new Date().toDateString()};send(res,{ok:true});return;}
   if(req.url.startsWith('/rapor')){
    if(!AYAR.teknik||AYAR.teknik.raporlama!=1){
     if(req.url.startsWith('/raporOzet')){send(res,{ok:false});return;}

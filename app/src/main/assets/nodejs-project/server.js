@@ -302,7 +302,7 @@ document.addEventListener('click',function(){
  try{speechSynthesis.getVoices();}catch(e){}
  try{if(!sesCtx)sesCtx=new (window.AudioContext||window.webkitAudioContext)();
   if(sesCtx.state=='suspended')sesCtx.resume();}catch(e){}},{once:true});
-async function bagla(){if(window.AndroidYazici){let buf=[],t;dev={opened:true,transferOut:async(e,d)=>{buf.push(...new Uint8Array(d));clearTimeout(t);t=setTimeout(()=>{const b=new Uint8Array(buf);buf=[];let s='';for(let i=0;i<b.length;i+=8192)s+=String.fromCharCode.apply(null,b.subarray(i,i+8192));const r=AndroidYazici.yaz(btoa(s));if(r!=='ok')alert('Yazici: '+r);},400);}};ep=1;return;}if(dev&&dev.opened)return true;
+async function bagla(){if(window.AndroidYazici){let buf=[];dev={opened:true,transferOut:async(e,d)=>{buf.push(...new Uint8Array(d));if(buf.length>100&&d.length<20){const b=new Uint8Array(buf);buf=[];let s='';for(let i=0;i<b.length;i+=8192)s+=String.fromCharCode.apply(null,b.subarray(i,i+8192));const r=AndroidYazici.yaz(btoa(s));if(r!=='ok')alert('Yazici: '+r);}}};ep=1;return;}if(dev&&dev.opened)return true;
  const ds=await navigator.usb.getDevices();dev=ds[0]||await navigator.usb.requestDevice({filters:[]});
  await dev.open();if(dev.configuration===null)await dev.selectConfiguration(1);
  const i=dev.configuration.interfaces[0];await dev.claimInterface(i.interfaceNumber);
@@ -770,7 +770,7 @@ async function teknikKaydet(){
   await _f('/ayarKaydet',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(a)});
   document.getElementById('teknikDurum').innerText='Kaydedildi ✓';
  }catch(e){document.getElementById('teknikDurum').innerText='Hata: '+e.message;}}
-setInterval(durum,500);durum();
+setInterval(durum,500);durum();var _eskiSayac={};setInterval(function(){try{for(var k in _eskiSayac){if(_eskiSayac[k]>0&&!localStorage.getItem(k)){_eskiSayac={};fetch('/reset');return;}}for(var i=0;i<localStorage.length;i++){var a=localStorage.key(i);if(a&&a.indexOf('sayac_')==0)_eskiSayac[a]=Number(localStorage.getItem(a))||0;}}catch(e){}},1000);
 </script>`;
 http.createServer((req,res)=>{
  if(req.method==='OPTIONS'){send(res,{});return;}

@@ -792,7 +792,7 @@ http.createServer((req,res)=>{
   if(req.url.startsWith('/state')){send(res,Object.assign({},S,{ayar:AYAR,kapaliGenel:kapaliMi(null)}));return;}
   if(req.url==='/ticket'){const kapali=kapaliMi(j.queue);
    if(kapali){send(res,{ok:false,kapali});return;}
-   if(j.no!='TEST'){S.sayac[j.queue]=(S.sayac[j.queue]||0)+1;
+ if(j.no!='TEST'){if(S.queue.some(x=>x.queue==j.queue&&Number(x.no)>=Number(j.no))||(S.called&&S.called.queue==j.queue&&Number(S.called.no)>=Number(j.no))){S.queue=S.queue.filter(x=>x.queue!=j.queue);if(S.called&&S.called.queue==j.queue)S.called=null;Object.keys(S.cagrilar||{}).forEach(k=>{if(S.cagrilar[k]&&S.cagrilar[k].queue==j.queue)delete S.cagrilar[k];});if(S.services[j.queue])S.services[j.queue].last=null;if(S.history)S.history[j.queue]=[];}S.sayac[j.queue]=(S.sayac[j.queue]||0)+1;  
     S.queue.push({no:j.no,name:j.name,queue:j.queue,time:Date.now(),hazir:0});
     raporYaz('Bilet Alındı',{no:j.no,name:j.name,queue:j.queue});
     if(!S.services[j.queue])S.services[j.queue]={name:j.name,last:null};

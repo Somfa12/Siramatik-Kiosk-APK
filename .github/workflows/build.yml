@@ -30,7 +30,8 @@ jobs:
           cp bin/arm64-v8a/libnode.so app/src/main/jniLibs/arm64-v8a/
           mkdir -p app/src/main/cpp/include/node
           cp -r include/node/* app/src/main/cpp/include/node/
-          ls app/src/main/cpp/include/node/ | head
+          cp -r include/node/* app/src/main/cpp/include/
+          ls app/src/main/cpp/include/ | head
 
       - name: Gradle kur
         uses: gradle/actions/setup-gradle@v3

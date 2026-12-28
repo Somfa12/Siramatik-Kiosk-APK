@@ -11,11 +11,6 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - name: Sunucuyu guncelle
-        run: |
-          mkdir -p app/src/main/assets/nodejs-project
-          curl --fail --location https://raw.githubusercontent.com/Somfa12/Siramatik-Kiosk-APK/main/app/src/main/assets/server.js -o app/src/main/assets/nodejs-project/server.js
-
       - name: Java kur
         uses: actions/setup-java@v4
         with:

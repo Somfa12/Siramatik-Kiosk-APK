@@ -26,7 +26,7 @@ jobs:
         run: |
           curl --fail --location https://github.com/nodejs-mobile/nodejs-mobile/releases/download/v18.20.4/nodejs-mobile-v18.20.4-android.zip -o node.zip
           unzip -o node.zip
-          for abi in arm64-v8a armeabi-v7a x86 x86_64; do
+          for abi in arm64-v8a armeabi-v7a x86_64; do
             mkdir -p app/src/main/jniLibs/$abi
             cp bin/$abi/libnode.so app/src/main/jniLibs/$abi/
           done

@@ -1,5 +1,5 @@
 ﻿const http=require('http'),fs=require('fs');
-let S={queue:[],called:null,cagrilar:{},services:{},history:{},sayac:{},senaryoSira:{},mola:{},molaTerminal:{}};
+let S={queue:[],called:null,cagrilar:{},services:{},history:{},sayac:{},senaryoSira:{},mola:{},molaTerminal:{},sifirEpoch:0};setInterval(()=>{try{const p=AYAR.parametre;if(!p||p.otoSifirla==0)return;const d=new Date(),s=String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0');if(s!==(p.sifirlamaSaat||'00:00'))return;if(Date.now()-(S.sifirEpoch||0)<120000)return;S.sifirEpoch=Date.now();S.sayac={};S.queue={};S.cagrilan={};S.gecmis={};S.cagrilar={};S.terminalSayac={};S.molaTerminal={};S.sonCagriNo=null;S.sonCagriZaman=0;S.sonCagriTerminal=null;S.sonCagriServis=null;S.sonCagriId=null;S.sonCagriSayac=0;S.sonBiletNo=null;S.sonBiletZaman=0;S.sonBiletServis=null;S.sonBiletSayac=0;S.sonIslemNo=null;S.sonIslemZaman=0;S.sonIslemTerminal=null;S.sonIslemServis=null;S.sonIslemId=null;S.sonIslemSayac=0;S.queue=[];S.called=null;S.services={};S.history={};S.senaryoSira={};S.mola={};}catch(e){}},20000);
 let AYAR={servisler:[
  {id:1,aktif:1,kiosk:1,ust:0,ad:'Vezne',baslangic:1000,bitis:2000,kapasite:5000,ortSure:5,acilis:'00:00',kapanis:'23:59',ogleBas:'00:00',ogleSon:'00:00'},
  {id:11,aktif:1,kiosk:1,ust:1,ad:'Su Veznesi',baslangic:1100,bitis:1200,kapasite:5000,ortSure:0,acilis:'00:00',kapanis:'23:59',ogleBas:'00:00',ogleSon:'00:00'},
@@ -10,16 +10,16 @@ let AYAR={servisler:[
  senaryo:[{no:91,p1:11,p2:12,p3:3,p4:0,p5:0,p6:0,p7:0,p8:0},{no:92,p1:2,p2:3,p3:0,p4:0,p5:0,p6:0,p7:0,p8:0}],
  ekranlar:[{ekran:201,kanallar:'2,3'},{ekran:202,kanallar:'11,12'}],
  bilet:{tesis:'',tel:'',mesaj1:'İyi günler dileriz',mesaj2:'',giseMesaj:'HOŞGELDİNİZ',beklemeMesaj:'Sıranız gelince çağırılacaksınız',acilis:'00:00',kapanis:'23:59'},
- parametre:{cumartesi:1,pazar:1,bekleyenGizle:0,bekleyenGoster:1,biletAdedi:1,erteleme:240,oglenSifirla:0,sifre:'1234',calismaModu:'isim-transfer',transferSure:0},
+ parametre:{cumartesi:1,pazar:1,bekleyenGizle:0,bekleyenGoster:1,biletAdedi:1,erteleme:240,oglenSifirla:0,otoSifirla:1,sifirlamaSaat:'00:00',sifre:'1234',calismaModu:'isim-transfer',transferSure:0},
  ekran:{butonRenk:'#e11d48',zeminRenk:'#0f172a',butonBoyut:36,yaziBoyut:30,logo:'',teknikServis:'',solSutun:0,butonTavan:0,butonArasi:15,cozX:0,cozY:0,video:'',tvBaslik:'SIRA LİSTESİ',tvBirim:'BİRİM',tvSon:'SON ÇAĞRILAN',tvSiraSaat:'SIRA/SAAT',tvCagrilan:'ÇAĞRILAN',tvMesaj:'Lütfen içeri giriniz.'},
  yazici:{kesme:'besle-kes',kagit:'80mm',genislik:'512',siraBoyut:2,besleme:3}};
 process.chdir(__dirname);process.on('uncaughtException',e=>console.log('HATA',e));try{AYAR=Object.assign(AYAR,JSON.parse(fs.readFileSync('ayar.json','utf8')));}catch(e){}
 if(!AYAR.bilet)AYAR.bilet={tesis:'',tel:'',mesaj1:'',mesaj2:'',giseMesaj:'',beklemeMesaj:'Sıranız gelince çağırılacaksınız',acilis:'00:00',kapanis:'23:59'};
 if(AYAR.bilet.beklemeMesaj==null)AYAR.bilet.beklemeMesaj='Sıranız gelince çağırılacaksınız';
-if(!AYAR.parametre)AYAR.parametre={cumartesi:1,pazar:1,bekleyenGizle:0,bekleyenGoster:1,biletAdedi:1,erteleme:240,oglenSifirla:0,sifre:'1234',calismaModu:'isim-transfer',transferSure:0};
+if(!AYAR.parametre)AYAR.parametre={cumartesi:1,pazar:1,bekleyenGizle:0,bekleyenGoster:1,biletAdedi:1,erteleme:240,oglenSifirla:0,otoSifirla:1,sifirlamaSaat:'00:00',sifre:'1234',calismaModu:'isim-transfer',transferSure:0};
 if(AYAR.parametre.bekleyenGoster==null)AYAR.parametre.bekleyenGoster=1;
-if(!AYAR.parametre.calismaModu)AYAR.parametre.calismaModu='isim-transfer';
-if(AYAR.parametre.transferSure==null)AYAR.parametre.transferSure=0;
+if(!AYAR.parametre.calismaModu)AYAR.parametr GKe.calismaModu='isim-transfer';
+if(AYAR.parametre.transferSure==null)AYAR.parametre.transferSure=0;if(AYAR.parametre.otoSifirla==null)AYAR.parametre.otoSifirla=1;if(!AYAR.parametre.sifirlamaSaat)AYAR.parametre.sifirlamaSaat='00:00';if(AYAR.sifirEpoch==null)AYAR.sifirEpoch=0;
 if(!AYAR.ekran)AYAR.ekran={butonRenk:'#e11d48',zeminRenk:'#0f172a',butonBoyut:36,yaziBoyut:30,logo:'',teknikServis:'',solSutun:0,butonTavan:0,butonArasi:15,cozX:0,cozY:0,video:''};
 ['cozX','cozY'].forEach(k=>{if(AYAR.ekran[k]==null)AYAR.ekran[k]=0;});
 if(AYAR.ekran.video==null)AYAR.ekran.video='';

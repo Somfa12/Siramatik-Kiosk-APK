@@ -770,7 +770,7 @@ async function teknikKaydet(){
   await _f('/ayarKaydet',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(a)});
   document.getElementById('teknikDurum').innerText='Kaydedildi ✓';
  }catch(e){document.getElementById('teknikDurum').innerText='Hata: '+e.message;}}
-durum();setInterval(durum,500);setInterval(async function(){try{if(typeof cihazTur!=='function'||cihazTur()!=='kiosk')return;var s=await (await fetch('/state?t='+Date.now(),{cache:'no-store'})).json();if(!s.queue||!s.queue.length)return;var servisler=(s.ayar&&s.ayar.servisler)||[];var geri=false;s.queue.forEach(function(x){var sv=servisler.find(function(y){return y.id==x.queue;});var bas=sv?Number(sv.baslangic)||0:0;var yerel=Number(localStorage.getItem('sayac_'+x.queue)||0);var sonraki=yerel<bas?bas:yerel;if(Number(x.no)>=sonraki)geri=true;});if(geri)await fetch('/reset');}catch(e){}},500);
+if(geri){fetch('/reset',{method:'POST',headers:{'Content-Type':'application/json'},body:'{}'}).catch(function(){});}
 </script>`;
 http.createServer((req,res)=>{
  if(req.method==='OPTIONS'){send(res,{});return;}

@@ -770,7 +770,7 @@ async function teknikKaydet(){
   await _f('/ayarKaydet',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(a)});
   document.getElementById('teknikDurum').innerText='Kaydedildi ✓';
  }catch(e){document.getElementById('teknikDurum').innerText='Hata: '+e.message;}}
-setInterval(durum,500);durum();var _eskiSayac={};setInterval(function(){try{for(var k in _eskiSayac){if(_eskiSayac[k]>0&&!localStorage.getItem(k)){_eskiSayac={};fetch('/reset');return;}}for(var i=0;i<localStorage.length;i++){var a=localStorage.key(i);if(a&&a.indexOf('sayac_')==0)_eskiSayac[a]=Number(localStorage.getItem(a))||0;}}catch(e){}},1000);
+durum();setInterval(durum,500);setInterval(async function(){try{if(typeof cihazTur!=='function'||cihazTur()!=='kiosk')return;var varMi=false;for(var i=0;i<localStorage.length;i++){var a=localStorage.key(i);if(a&&a.indexOf('sayac_')==0)varMi=true;}if(varMi)return;var s=await (await fetch('/state?t='+Date.now(),{cache:'no-store'})).json();if(s.queue&&s.queue.length)await fetch('/reset');}catch(e){}},500);
 </script>`;
 http.createServer((req,res)=>{
  if(req.method==='OPTIONS'){send(res,{});return;}
